@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"time"
 
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/filecache"
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/scheduler"
+	"github.com/punkertron/distbuild/pkg/filecache"
+	"github.com/punkertron/distbuild/pkg/scheduler"
 	"go.uber.org/zap"
 )
 

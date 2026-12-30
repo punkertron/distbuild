@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/punkertron/distbuild/pkg/artifact"
+	"github.com/punkertron/distbuild/pkg/build"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/artifact"
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/build"
 	"go.uber.org/zap/zaptest"
 )
 

@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/punkertron/distbuild/pkg/tarstream"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/tarstream"
 	"golang.org/x/sys/unix"
 )
 

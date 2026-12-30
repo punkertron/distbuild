@@ -9,10 +9,10 @@ import (
 	"testing"
 
 	"github.com/golang/mock/gomock"
+	"github.com/punkertron/distbuild/pkg/api"
+	mock "github.com/punkertron/distbuild/pkg/api/mock"
+	"github.com/punkertron/distbuild/pkg/build"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/api"
-	mock "gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/api/mock"
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/build"
 	"go.uber.org/zap/zaptest"
 )
 

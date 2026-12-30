@@ -10,10 +10,10 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/punkertron/distbuild/pkg/build"
+	"github.com/punkertron/distbuild/pkg/filecache"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/build"
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/filecache"
 	"go.uber.org/zap/zaptest"
 )
 

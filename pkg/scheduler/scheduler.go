@@ -6,8 +6,8 @@ import (
 	"context"
 	"time"
 
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/api"
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/build"
+	"github.com/punkertron/distbuild/pkg/api"
+	"github.com/punkertron/distbuild/pkg/build"
 	"go.uber.org/zap"
 )
 

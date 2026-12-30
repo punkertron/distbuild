@@ -6,8 +6,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/artifact"
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/build"
+	"github.com/punkertron/distbuild/pkg/artifact"
+	"github.com/punkertron/distbuild/pkg/build"
 )
 
 var (

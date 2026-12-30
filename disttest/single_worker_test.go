@@ -6,9 +6,9 @@ import (
 	"os"
 	"testing"
 
+	"github.com/punkertron/distbuild/pkg/build"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/build"
 )
 
 var singleWorkerConfig = &Config{WorkerCount: 1}

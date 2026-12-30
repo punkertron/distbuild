@@ -3,7 +3,7 @@ package api
 import (
 	"context"
 
-	"gitlab.com/slon/shad-go/BHW-02-Distbuild/distbuild/pkg/build"
+	"github.com/punkertron/distbuild/pkg/build"
 )
 
 type BuildRequest struct {
