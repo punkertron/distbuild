@@ -6,10 +6,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"fmt"
-	"io"
 	"net/http"
-	"strings"
 
 	"go.uber.org/zap"
 )
@@ -53,20 +50,8 @@ func (c *HeartbeatClient) Heartbeat(
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		body, err := io.ReadAll(resp.Body)
-		if err != nil {
-			c.l.Error("failed to read heartbeat error response", zap.Error(err))
-			return nil, fmt.Errorf("heartbeat failed (%s): %w", resp.Status, err)
-		}
-
-		c.l.Error(
-			"heartbeat request returned unsuccessful status",
-			zap.Int("status_code", resp.StatusCode),
-			zap.String("response_body", string(body)),
-		)
-		return nil, fmt.Errorf("heartbeat failed: %s: %s",
-			resp.Status, strings.TrimSpace(string(body)))
+	if err := checkResponse(c.l, resp, "heartbeat"); err != nil {
+		return nil, err
 	}
 
 	var hbResp HeartbeatResponse

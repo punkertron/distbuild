@@ -6,10 +6,8 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"fmt"
 	"io"
 	"net/http"
-	"strings"
 
 	"github.com/punkertron/distbuild/pkg/build"
 	"go.uber.org/zap"
@@ -65,23 +63,9 @@ func (c *BuildClient) StartBuild(
 		return nil, nil, err
 	}
 
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		defer resp.Body.Close()
-
-		body, err := io.ReadAll(resp.Body)
-
-		if err != nil {
-			c.l.Error("failed to read start build error response", zap.Error(err))
-			return nil, nil, fmt.Errorf("start build failed (%s): %w", resp.Status, err)
-		}
-
-		c.l.Error(
-			"start build request returned unsuccessful status",
-			zap.Int("status_code", resp.StatusCode),
-			zap.String("response_body", string(body)),
-		)
-		return nil, nil, fmt.Errorf("start build failed: %s: %s",
-			resp.Status, strings.TrimSpace(string(body)))
+	if err := checkResponse(c.l, resp, "start build"); err != nil {
+		resp.Body.Close()
+		return nil, nil, err
 	}
 
 	decoder := json.NewDecoder(resp.Body)
@@ -127,20 +111,8 @@ func (c *BuildClient) SignalBuild(
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		body, err := io.ReadAll(resp.Body)
-		if err != nil {
-			c.l.Error("failed to read signal error response", zap.Error(err))
-			return nil, fmt.Errorf("signal failed (%s): %w", resp.Status, err)
-		}
-
-		c.l.Error(
-			"signal request returned unsuccessful status",
-			zap.Int("status_code", resp.StatusCode),
-			zap.String("response_body", string(body)),
-		)
-		return nil, fmt.Errorf("signal failed: %s: %s",
-			resp.Status, strings.TrimSpace(string(body)))
+	if err := checkResponse(c.l, resp, "signal"); err != nil {
+		return nil, err
 	}
 
 	var signalResp SignalResponse
