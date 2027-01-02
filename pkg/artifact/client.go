@@ -5,10 +5,9 @@ package artifact
 import (
 	"context"
 	"fmt"
-	"io"
 	"net/http"
-	"strings"
 
+	"github.com/punkertron/distbuild/internal/httputil"
 	"github.com/punkertron/distbuild/pkg/build"
 	"github.com/punkertron/distbuild/pkg/tarstream"
 )
@@ -34,15 +33,8 @@ func Download(ctx context.Context, endpoint string, c *Cache, artifactID build.I
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		body, err := io.ReadAll(io.LimitReader(resp.Body, 4096))
-		if err != nil {
-			return fmt.Errorf("download artifact %s (%s): %w", buildIDStr, resp.Status, err)
-		}
-		if message := strings.TrimSpace(string(body)); message != "" {
-			return fmt.Errorf("download artifact %s: %s: %s", buildIDStr, resp.Status, message)
-		}
-		return fmt.Errorf("download artifact %s: %s", buildIDStr, resp.Status)
+	if err := httputil.CheckResponse(resp); err != nil {
+		return fmt.Errorf("download artifact %s: %w", buildIDStr, err)
 	}
 
 	path, commit, abort, err := c.Create(artifactID)
